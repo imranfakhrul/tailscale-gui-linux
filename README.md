@@ -4,6 +4,12 @@ A clean, native **GTK4 + Libadwaita** desktop app for Linux that shows your Tail
 
 Zero third-party servers, zero Python dependencies beyond Ubuntu/GNOME's built-in PyGObject + GTK4 + Libadwaita.
 
+## Screenshots
+
+| Devices & Drag-and-Drop Send | Auto-Receive & Save Folder |
+| :---: | :---: |
+| ![Taildrop GTK main window](docs/screenshots/overview.png) | ![Taildrop GTK incoming files](docs/screenshots/incoming.png) |
+
 ## Features
 
 - **This Device card:** Shows your machine name, connection status, and Tailscale IPv4 with one-click copy.
