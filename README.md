@@ -20,13 +20,8 @@ Zero third-party servers, zero Python dependencies beyond Ubuntu/GNOME's built-i
 
 ## Requirements
 
-- Linux desktop with **Python 3.10+**, **GTK 4**, and **Libadwaita 1** (`python3-gi`, `gir1.2-gtk-4.0`, `gir1.2-adw-1` — preinstalled on modern Ubuntu/GNOME).
-- **Tailscale** installed and signed in (`tailscale status` works).
-- Operator permission set once so Taildrop works without `sudo`:
-
-```bash
-sudo tailscale set --operator=$USER
-```
+- Linux desktop (Ubuntu/GNOME, Fedora, Arch, etc.) with **Python 3.10+**, **GTK 4**, and **Libadwaita 1** (`python3-gi`, `gir1.2-gtk-4.0`, `gir1.2-adw-1` — preinstalled on modern Ubuntu/GNOME).
+- **Tailscale** — if it isn't installed yet, `./install.sh` will offer to install it and sign you in automatically.
 
 ## Install
 
@@ -36,14 +31,18 @@ cd tailscale-gui-linux
 ./install.sh
 ```
 
-This installs:
-- `~/.local/bin/taildrop-gtk` (CLI launcher)
-- `~/.local/share/applications/taildrop-gtk.desktop` (App Menu launcher)
-- `~/.local/share/icons/hicolor/scalable/apps/taildrop-gtk.svg` (App icon)
+`./install.sh` automatically checks and sets up everything you need:
+1. Installs **Tailscale CLI** via the official script if it isn't installed yet (and warns if a sandboxed Snap install is detected).
+2. Checks for **GTK4 / Libadwaita** Python bindings (and offers to install them via `apt` on Debian/Ubuntu if missing).
+3. Connects Tailscale (`sudo tailscale up`) if you aren't signed in yet.
+4. Grants your user Taildrop permission (`sudo tailscale set --operator=$USER`) so sending and receiving files works without `sudo`.
+5. Installs the launcher (`~/.local/bin/taildrop-gtk`), icon, and App Menu entry (`~/.local/share/applications/taildrop-gtk.desktop`).
 
 Open **Taildrop** from your desktop application menu, or run `taildrop-gtk` from a terminal.
 
 ### Optional: Receive files even when the app is closed
+
+Pass `--with-service` (or answer `y` when prompted during `./install.sh`):
 
 ```bash
 ./install.sh --with-service
