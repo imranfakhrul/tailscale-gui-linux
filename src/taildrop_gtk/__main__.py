@@ -1,0 +1,15 @@
+"""CLI entrypoint for `python3 -m taildrop_gtk` and `taildrop-gtk`."""
+
+from __future__ import annotations
+
+import sys
+
+from taildrop_gtk.app import run
+
+
+def main() -> int:
+    return run()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
