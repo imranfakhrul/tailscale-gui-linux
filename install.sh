@@ -44,27 +44,45 @@ confirm() {
 }
 
 # ------------------------------------------------------------------
-# 1. Ensure Tailscale CLI is installed
+# 1. Ensure official Tailscale CLI is installed (and handle Snap)
 # ------------------------------------------------------------------
-if ! command -v tailscale >/dev/null 2>&1; then
-    echo "Tailscale CLI was not found on this machine."
-    if confirm "Install Tailscale now using the official script (https://tailscale.com/install.sh)?" "Y"; then
-        if ! command -v curl >/dev/null 2>&1; then
-            echo "Error: curl is required to download Tailscale. Install curl first and re-run ./install.sh." >&2
-            exit 1
-        fi
-        curl -fsSL https://tailscale.com/install.sh | sh
-        if command -v systemctl >/dev/null 2>&1; then
-            sudo systemctl enable --now tailscaled || true
+install_official_tailscale() {
+    if ! command -v curl >/dev/null 2>&1; then
+        echo "Error: curl is required to download Tailscale. Install curl first and re-run ./install.sh." >&2
+        exit 1
+    fi
+    curl -fsSL https://tailscale.com/install.sh | sh
+    if command -v systemctl >/dev/null 2>&1; then
+        sudo systemctl enable --now tailscaled || true
+    fi
+}
+
+HAS_SNAP_TAILSCALE=false
+if command -v snap >/dev/null 2>&1 && snap list tailscale >/dev/null 2>&1; then
+    HAS_SNAP_TAILSCALE=true
+fi
+
+if [[ "$HAS_SNAP_TAILSCALE" == true ]]; then
+    if [[ -x "/usr/bin/tailscale" ]]; then
+        echo "Both the official Tailscale package and the Snap version are installed."
+        if confirm "Remove the duplicate Snap version of Tailscale (recommended to avoid daemon conflicts)?" "Y"; then
+            sudo snap remove tailscale
         fi
     else
-        echo "Skipping Tailscale install. Install it from https://tailscale.com/download/linux before using Taildrop."
+        echo "Snap version of Tailscale detected. Snap confinement blocks Taildrop from reading/writing normal folders like ~/Downloads."
+        if confirm "Remove the Snap version and install the official Tailscale package from tailscale.com instead?" "Y"; then
+            sudo snap remove tailscale
+            install_official_tailscale
+        else
+            echo "Keeping the Snap version. Note: Taildrop file transfers outside ~/snap/tailscale/common may fail."
+        fi
     fi
-else
-    TS_PATH="$(command -v tailscale)"
-    if [[ "$TS_PATH" == *"/snap/"* ]]; then
-        echo "Warning: You are using the Snap version of Tailscale (${TS_PATH})."
-        echo "Snap confinement restricts Taildrop file paths. The official package (https://tailscale.com/download/linux) is recommended."
+elif ! command -v tailscale >/dev/null 2>&1; then
+    echo "Tailscale CLI was not found on this machine."
+    if confirm "Install Tailscale now using the official script (https://tailscale.com/install.sh)?" "Y"; then
+        install_official_tailscale
+    else
+        echo "Skipping Tailscale install. Install it from https://tailscale.com/download/linux before using Taildrop."
     fi
 fi
 

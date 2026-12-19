@@ -32,7 +32,7 @@ cd tailscale-gui-linux
 ```
 
 `./install.sh` automatically checks and sets up everything you need:
-1. Installs **Tailscale CLI** via the official script if it isn't installed yet (and warns if a sandboxed Snap install is detected).
+1. Installs **Tailscale CLI** via the official `tailscale.com/install.sh` script if missing (and offers to replace the sandboxed Snap version if detected).
 2. Checks for **GTK4 / Libadwaita** Python bindings (and offers to install them via `apt` on Debian/Ubuntu if missing).
 3. Connects Tailscale (`sudo tailscale up`) if you aren't signed in yet.
 4. Grants your user Taildrop permission (`sudo tailscale set --operator=$USER`) so sending and receiving files works without `sudo`.
