@@ -25,8 +25,8 @@ sudo tailscale set --operator=$USER
 ## Install
 
 ```bash
-git clone https://github.com/imranfakhrul/taildrop-gtk.git
-cd taildrop-gtk
+git clone https://github.com/imranfakhrul/tailscale-gui-linux.git
+cd tailscale-gui-linux
 ./install.sh
 ```
 
