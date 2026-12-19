@@ -1,0 +1,12 @@
+[Unit]
+Description=Taildrop GTK Background Auto-Receiver
+After=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/tailscale file get --loop --verbose --conflict=rename %h/Downloads
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

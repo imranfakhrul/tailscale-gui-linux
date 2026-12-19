@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Taildrop
+GenericName=Tailscale File Transfer
+Comment=View Tailscale devices and send or receive files with Taildrop
+Exec=@EXEC_PATH@
+Icon=taildrop-gtk
+Terminal=false
+Categories=Network;FileTransfer;Utility;
+Keywords=tailscale;taildrop;vpn;file;transfer;share;
+StartupWMClass=dev.mdfakhrulislam.TaildropGTK
